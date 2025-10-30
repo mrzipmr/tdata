@@ -1,0 +1,378 @@
+/* --- Глобальные стили --- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f9;
+}
+
+header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Разрешаем перенос на мобильных */
+}
+
+h1 {
+    color: #333;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* --- Стили для Статуса и Кнопки --- */
+#status {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background-color: #e0f7fa;
+    color: #00796b;
+}
+
+.error {
+    background-color: #ffdddd;
+    color: #d8000c;
+}
+
+#loadDataBtn {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#loadDataBtn:hover {
+    background-color: #0056b3;
+}
+
+/* --- Стили для Тумблера Сезона --- */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #555;
+    white-space: nowrap;
+}
+.toggle-container span:first-child {
+    color: #007bff; /* Зима - синий */
+    margin-right: 5px;
+}
+.toggle-container input:checked + .slider ~ span:first-child {
+    color: #555; 
+}
+.toggle-container input:checked + .slider ~ span:last-child {
+    color: #ff6347; /* Лето - оранжевый/красный */
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    margin: 0 10px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #007bff; /* Зима */
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #ff6347; /* Лето */
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* --- Стили для Динамических Фильтров --- */
+.stage-container {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    min-height: 40px;
+    margin-bottom: 20px;
+    display: flex; 
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 10px; 
+}
+
+/* Контейнер альтернатив (кнопка) */
+#alternativesContainer {
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin-top: -10px; 
+}
+
+.alternative-button {
+    background-color: #ff9800; /* Оранжевый */
+    color: white;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+}
+.alternative-button:hover {
+    background-color: #e68900;
+}
+.alternative-button.active {
+    background-color: #555;
+}
+
+/* Группа фильтров на текущей стадии */
+.filter-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-right: 10px; 
+    border-right: 1px solid #ccc;
+    height: 100%;
+}
+.filter-group:last-child {
+    border-right: none;
+}
+
+/* Стиль для активного элемента, который смещен влево */
+.active-item-label {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #2196F3;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #0d47a1;
+}
+
+.range-item {
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, color 0.2s;
+    user-select: none;
+}
+
+/* Состояния элементов ряда */
+.available {
+    color: white;
+    background-color: #4CAF50; /* Зеленый - присутствует */
+}
+.available:hover {
+    opacity: 0.8;
+}
+
+.unavailable { 
+    display: none; 
+}
+
+/* Стили для зависимого, отключенного фильтра */
+.range-container.disabled-filter {
+    pointer-events: none; 
+    opacity: 0.4; 
+    background-color: #f7f7f7;
+}
+
+/* --- Стили для Таблицы --- */
+
+/* Обертка для скролла */
+#dataTableContainer {
+    overflow-x: auto; 
+    width: 100%;
+}
+
+.data-table {
+    width: auto; /* Ширина по содержимому */
+    max-width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap; /* Важно для предотвращения переноса текста в ячейках */
+}
+
+.data-table th {
+    background-color: #4CAF50;
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.1em;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Стили для объединенных ячеек */
+.data-table td div {
+    line-height: 1.2;
+    padding: 2px 0;
+}
+
+.price-data {
+    font-weight: bold;
+    color: #007bff; 
+}
+
+/* Стили для Марка/Модель */
+.model-data {
+    font-weight: bold;
+}
+.model-winter {
+    color: #007bff; 
+}
+.model-summer {
+    color: #ff4500; 
+}
+
+/* Стили для поля SIZE */
+.size-n-data {
+    color: #006400; 
+    font-weight: bold;
+}
+
+.size-c-data {
+    text-decoration: underline;
+}
+
+/* Комбинированный стиль */
+.size-n-data.size-c-data {
+    color: #006400;
+    text-decoration: underline;
+    font-weight: bold;
+}
+/* Стили для разделителя групп в режиме альтернатив */
+.data-table tr.group-separator td {
+    background-color: #e0f7fa;
+    color: #00796b;
+    font-weight: bold;
+    padding: 15px 10px;
+    text-align: center;
+    border-bottom: 2px solid #ccc;
+    border-top: 2px solid #ccc;
+}
+/* Стили для строк-альтернатив */
+.data-table tr.alternative-row {
+    background-color: #fffde7; 
+    border-left: 4px solid #ff9800; 
+}
+.data-table tr.alternative-row:hover {
+    background-color: #fff8e1;
+}
+
+
+/* --------------------------------------------------------
+   МЕДИА ЗАПРОСЫ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   -------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.3em;
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Расположение элементов управления вертикально в header */
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .controls {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    /* Сжатие padding и font-size в таблице */
+    .data-table th, .data-table td {
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+
+    /* Адаптивность контейнеров фильтров */
+    .stage-container {
+        padding: 8px;
+        gap: 5px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-group {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px dashed #ddd; 
+        padding-bottom: 5px;
+        padding-right: 0;
+        
+        display: flex;
+        flex-wrap: wrap; 
+        gap: 5px;
+    }
+    
+    .filter-group:last-child {
+        border-bottom: none;
+    }
+
+    /* Сжатие кнопки альтернатив */
+    .alternative-button {
+        padding: 8px 10px;
+        font-size: 0.8em;
+    }
+}
